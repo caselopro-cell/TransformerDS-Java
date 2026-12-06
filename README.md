@@ -298,19 +298,41 @@ Los resultados de cada ejecución se almacenan en resultados/.
 
 ## 15. Integrantes y contribuciones
 
-### Albert Jesús Mamani Huamani
+### Integrantes del equipo
 
-- Documentación formal del ABB.
-- Documentación formal del AVL.
-- Desarrollo de pruebas complementarias del ABB y AVL.
-- Comparación experimental de alturas.
+| Apellidos y nombres | Usuario de GitHub |
+|---|---|
+| Cruz Hinojosa, Francisco Jesús | j9dep7-oss |
+| Mamani Huamani, Albert Jesús | jess1252 |
+| Saraza Sucasaire, Gabriel Milandro | Gabriel Milan |
+| Hurtado Alvarez, Joel Antonio | joan1416 |
+
+### Contribuciones individuales
+
+**Albert Jesús Mamani Huamani — jess1252**
+
+- Creación y configuración del repositorio GitHub.
+- Documentación formal del TAD ABB y AVL.
+- Desarrollo de pruebas complementarias del ABB.
+- Desarrollo de pruebas de rotaciones y eliminación del AVL.
+- Comparación experimental de alturas entre ABB y AVL.
 - Corrección de la documentación de complejidad del AVL.
-- Verificación de la integración del sistema.
+- Verificación del entrenamiento, evaluación e integración del sistema.
+- Actualización del README y registro de evidencias.
 
-Las contribuciones se encuentran registradas en el historial de Git.
+**Francisco Jesús Cruz Hinojosa — j9dep7-oss**
 
-Los aportes de los demás integrantes se incorporarán después de verificar sus contribuciones individuales.
+- Contribuciones pendientes de verificar.
 
+**Gabriel Milandro Saraza Sucasaire — Gabriel Milan**
+
+- Contribuciones pendientes de verificar.
+
+**Joel Antonio Hurtado Alvarez — joan1416**
+
+- Contribuciones pendientes de verificar.
+
+Las contribuciones individuales se respaldan mediante el historial de commits del repositorio GitHub.
 ## 16. Conclusiones
 
 El proyecto integra estructuras de datos con un sistema de clasificación de solicitudes basado en inteligencia artificial.
