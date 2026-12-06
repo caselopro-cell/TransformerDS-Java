@@ -252,7 +252,8 @@ public final class IndiceAvl implements Estructuras.Indice {
 
     /**
      * Retorna la altura actual del árbol.
-     * Gracias al AVL esto siempre es ≤ 1.44 * log2(n).
-     */
+       * La altura del AVL es O(log n) gracias al balanceo.
+       * Consultar la altura almacenada tiene costo O(1).
+       */
     public int altura() { return altura(raiz); }
 }

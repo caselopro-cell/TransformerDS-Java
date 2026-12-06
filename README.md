@@ -1,87 +1,185 @@
-# TransformerDS · Proyecto final en Java
+# TransformerDS — Proyecto Final en Java
 
-**UTP · Algoritmos y Estructuras de Datos**
+**Universidad Tecnológica del Perú (UTP)**
 
-Clasifica solicitudes de un asistente en español. El motor de IA está listo para ejecutar. El equipo implementa y conecta sus propias estructuras con los contratos del proyecto.
+**Curso:** Algoritmos y Estructuras de Datos  
+**Año:** 2026
 
-## Primer arranque
+## 1. Descripción del proyecto
 
-1. Descomprime el ZIP.
-2. Abre PowerShell, CMD o la terminal del IDE en la carpeta que contiene `transformer-ds.jar`.
-3. Comprueba que tienes Java 17 o superior y ejecuta la demo.
+TransformerDS es un sistema de clasificación de solicitudes en español mediante un modelo Transformer. El proyecto integra estructuras de datos implementadas en Java para gestionar el entrenamiento, la evaluación, el procesamiento de solicitudes y la recuperación de resultados.
 
-```text
+El objetivo es aplicar estructuras de datos y analizar su funcionamiento, complejidad y eficiencia dentro de un sistema de inteligencia artificial.
+
+## 2. Tecnologías utilizadas
+
+- Java 17 o superior.
+- Maven.
+- Git y GitHub.
+- Transformer Encoder.
+- Dataset MASSIVE es-ES.
+- Biblioteca estándar de Java.
+
+## 3. Instalación y compilación
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/jess1252/TransformerDS-Java.git
+cd TransformerDS-Java
+```
+
+El repositorio es privado y requiere acceso autorizado.
+
+Verificar la instalación de Java:
+
+```bash
 java -version
-java -jar transformer-ds.jar demo
 ```
 
-La demo funciona sin conexión, en CPU. Carga el encoder preentrenado, ajusta sus pesos junto con la cabeza de clasificación, selecciona una época con validación y evalúa la prueba reservada. Luego pasa tres solicitudes por la cola y consulta el historial y los índices.
+Compilar el proyecto:
 
-La corrida de referencia con semilla 42 obtuvo **91.79 % de exactitud** y **0.9167 de macro-F1** en los **280 casos** de prueba del subconjunto incluido. Son resultados de esa configuración y de seis intenciones.
-
-## Compilar al editar el código
-
-Usa un **JDK 17 o superior** y ejecuta desde esta misma carpeta. El proyecto utiliza la biblioteca estándar de Java.
-
-```text
+```bash
 java Compilar.java
-java -jar transformer-ds.jar verificar
 ```
 
-El ZIP incluye un JAR listo para la primera ejecución. `Compilar.java` lo reconstruye a partir del código fuente. Las siete pruebas de estructuras empiezan pendientes. Reportan una línea por estructura y código de salida 2 mientras quede alguna pendiente.
+Alternativamente, con Maven instalado:
 
-Para abrirlo en IntelliJ, Eclipse o NetBeans, importa la carpeta como proyecto Maven. Con Maven instalado puedes empaquetar y ejecutar así. Maven puede descargar sus plugins durante la primera compilación.
-
-```text
+```bash
 mvn package
-java -jar target/transformer-ds.jar demo
 ```
 
-## Dónde trabaja el equipo
+El proyecto puede abrirse en NetBeans, IntelliJ IDEA o Eclipse como proyecto Maven.
 
-Las rutas Java se encuentran bajo `src/main/java/utp/transformerds/`.
+## 4. Dataset
 
-| Carpeta o archivo | Contenido |
-|---|---|
-| `alumno/` | Siete clases con TODO. Aquí se implementan las estructuras. |
-| `ds/Estructuras.java` | Interfaces que conectan las implementaciones con el pipeline. |
-| `ds/Referencia.java` | Adaptadores de Java para ejecutar la demo desde el primer día. |
-| `ai/` | Tokenizador, Transformer, preentrenamiento, ajuste, predicción y evaluación provistos. |
-| `data/` en el código Java | Lectura de CSV, validación de particiones y preparación de MASSIVE. |
-| `data/massive-es/` en la raíz | Dataset preparado, corpus de preentrenamiento y licencia. |
-| `modelo/` | Encoder base entrenado y curva del preentrenamiento. |
+Se utiliza un subconjunto del dataset MASSIVE en español, destinado a la clasificación de intenciones.
 
-`--ds alumno` conecta las implementaciones del equipo. Puedes probar cada clase mientras avanzas.
+| Partición | Registros |
+|---|---:|
+| Entrenamiento | 960 |
+| Validación | 191 |
+| Prueba | 280 |
+| Total | 1431 |
 
-```text
-java Compilar.java
-java -jar transformer-ds.jar verificar --solo repo
-java -jar transformer-ds.jar verificar --solo avl
-java -jar transformer-ds.jar verificar
+El conjunto contiene seis clases de clasificación.
+
+El entrenamiento utiliza exclusivamente train.csv y valid.csv. El conjunto test.csv se reserva para la evaluación final.
+
+La información y licencia del dataset se encuentran en la carpeta data/.
+
+## 5. Estructuras de datos implementadas
+
+| Estructura | Clase | Función |
+|---|---|---|
+| Lista enlazada | RepositorioEnlazado | Almacenamiento de registros. |
+| Arreglo | ArregloEtiquetas | Gestión de etiquetas. |
+| Matriz | MatrizConfusion | Evaluación de clasificaciones. |
+| Cola | ColaInferencia | Procesamiento FIFO de solicitudes. |
+| Pila | PilaHistorial | Historial LIFO de resultados. |
+| ABB | IndiceAbb | Indexación y búsqueda por ID. |
+| AVL | IndiceAvl | Indexación balanceada por ID. |
+
+Las implementaciones se encuentran en src/main/java/utp/transformerds/alumno/.
+
+Los contratos de las estructuras están definidos en ds/Estructuras.java.
+
+## 6. Complejidad computacional de los árboles
+
+| Operación | ABB, peor caso | AVL, peor caso |
+|---|---|---|
+| Inserción | O(n) | O(log n) |
+| Búsqueda | O(n) | O(log n) |
+| Eliminación | O(n) | O(log n) |
+| Recorrido inorden | O(n) | O(n) |
+| Consulta de altura | O(n) | O(1) |
+| Consulta de cantidad | O(1) | O(1) |
+
+El AVL utiliza rotaciones LL, RR, LR y RL para conservar el equilibrio de sus nodos.
+
+## 7. Entrenamiento del modelo
+
+Ejecutar:
+
+```bash
+java -jar transformer-ds.jar entrenar --ds alumno
+```
+
+Configuración utilizada:
+
+| Parámetro | Valor |
+|---|---:|
+| Épocas | 14 |
+| Tamaño de lote | 16 |
+| Tasa de aprendizaje | 0.0015 |
+| Semilla | 42 |
+| Clases | 6 |
+
+El modelo selecciona la época con mayor macro-F1 de validación, utilizando la pérdida como criterio de desempate.
+
+La ejecución verificada seleccionó la época 14, con un macro-F1 de validación de 0.9532.
+
+## 8. Evaluación del modelo
+
+Ejecutar:
+
+```bash
+java -jar transformer-ds.jar evaluar --ds alumno
+```
+
+Resultados obtenidos:
+
+| Indicador | Resultado |
+|---|---:|
+| Solicitudes evaluadas | 280 |
+| Exactitud | 91.79% |
+| Macro-F1 | 0.9167 |
+| Pérdida de prueba | 0.3173 |
+| Predicciones correctas | 257 |
+| Predicciones incorrectas | 23 |
+
+Estos resultados corresponden al conjunto de prueba y a la configuración indicada.
+
+## 9. Demostración del sistema
+
+```bash
 java -jar transformer-ds.jar demo --ds alumno
 ```
 
-[Contratos y casos límite](docs/CONTRATOS.md)  
-[Guía de entrega y sustentación](docs/ENTREGA.md)
+La demostración realiza las siguientes operaciones:
 
-## Ejecutar el pipeline por partes
+1. Verifica las siete estructuras de datos.
+2. Entrena y evalúa el modelo.
+3. Agrega tres solicitudes a la cola.
+4. Procesa las solicitudes mediante el Transformer.
+5. Almacena los resultados en la pila.
+6. Indexa los resultados en el ABB y AVL.
+7. Consulta el último resultado.
+8. Busca un resultado por ID.
+9. Elimina un resultado de ambos índices.
 
-```text
-java -jar transformer-ds.jar entrenar
-java -jar transformer-ds.jar evaluar
+Para realizar predicciones individuales:
+
+```bash
 java -jar transformer-ds.jar predecir --texto "pon una alarma para mañana a las siete"
-java -jar transformer-ds.jar consola
 ```
 
-En la consola escribe una orden por línea. Las solicitudes se procesan en el orden en que entraron. Cada resultado se apila y se registra por ID en ambos árboles.
+Para utilizar la consola interactiva:
+
+```bash
+java -jar transformer-ds.jar consola --ds alumno
+```
+
+Comandos de la consola:
 
 ```text
-agregar qué temperatura hará mañana en Madrid
+agregar qué temperatura hará mañana
 agregar reproduce una canción de rock
+agregar pon una alarma
 estado
 procesar
-frente
 procesar
+frente
 ultimo
 buscar 1
 orden
@@ -91,39 +189,160 @@ estado
 salir
 ```
 
-| Archivo de `resultados/` | Cómo se usa |
-|---|---|
-| `modelo.tds` | Checkpoint ajustado, con vocabulario, clases y pesos. |
-| `historial_validacion.csv` | Pérdidas y métricas por época. La época 0 usa el encoder base con una cabeza recién inicializada. |
-| `metrics.json` | Exactitud, macro-F1, métricas por clase, parámetros, huellas SHA-256 y cambio L2 del encoder. |
-| `confusion_matrix.csv` | En modo simple, fila real y columna predicha. En modo multi, TN, FP, FN y TP por clase. |
-| `predicciones.csv` | Etiquetas y puntuaciones por cada caso de prueba. |
+## 10. Verificaciones y pruebas
 
-`entrenar` usa exclusivamente `train.csv` y `valid.csv`. Guarda la época con mayor macro-F1 de validación, con desempate por menor pérdida. `evaluar` comprueba que train y valid coincidan con el checkpoint y abre `test.csv`. Usa `--salida` para conservar corridas separadas.
+Verificación general:
 
-## Usar otro track aprobado
-
-Prepara los tres CSV UTF-8 descritos en [data/README.md](data/README.md). El proyecto incluye MASSIVE es-ES. Para los demás tracks se requiere el dataset preparado por el equipo o el docente.
-
-```text
-java -jar transformer-ds.jar entrenar --datos data/mi-track --base modelo/base.tds --salida resultados/mi-track
-java -jar transformer-ds.jar evaluar --datos data/mi-track --modelo resultados/mi-track/modelo.tds --salida resultados/mi-track
+```bash
+java -jar transformer-ds.jar verificar
 ```
 
-Para GoEmotions u otro problema multietiqueta, agrega `--modo multi` al comando de entrenamiento. En ese modo cada clase tiene una probabilidad independiente y se selecciona con umbral fijo de 0.50. La exactitud exige coincidencia de todo el conjunto de etiquetas. Si tu corpus está en otro idioma, prepara un archivo de textos de entrenamiento en ese idioma, crea su encoder base y pasa la ruta con `--base`.
+Resultado: siete de siete estructuras aprobadas.
 
-## Modelo y reproducción del encoder base
+Verificación del motor de IA:
 
-El motor incluye un Transformer encoder didáctico de una capa, dos cabezas de atención, dimensión 24 y hasta 23 tokens de texto más `[CLS]`. Tiene embeddings de tokens y posiciones, autoatención bidireccional, conexiones residuales, normalización y una red feed-forward. En preentrenamiento aprende a recuperar un token enmascarado por ejemplo. En el ajuste supervisado, Adam aplica gradientes al encoder y a la cabeza de clasificación.
-
-La demo carga `modelo/base.tds`. Si necesitas reproducirlo, el siguiente comando lee el corpus provisto y guarda un nuevo checkpoint y su curva. El checkpoint incluido se generó con estos parámetros.
-
-```text
-java -jar transformer-ds.jar preentrenar --corpus data/massive-es/pretrain.txt --base resultados/base.tds --epocas 8 --semilla 2026
+```bash
 java -jar transformer-ds.jar verificar-motor
-java -jar transformer-ds.jar ayuda
 ```
 
-El encoder y el vocabulario están diseñados para clasificación de textos cortos. La demo es un punto de partida para medir el pipeline y justificar las estructuras del sistema.
+Resultado: tres comprobaciones aprobadas.
 
-Referencias del diseño [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [BERT y modelado de lenguaje enmascarado](https://arxiv.org/abs/1810.04805).
+Pruebas complementarias del ABB:
+
+```bash
+java -cp transformer-ds.jar utp.transformerds.alumno.PruebaAbb
+```
+
+Resultado: ocho comprobaciones aprobadas.
+
+Pruebas complementarias del AVL:
+
+```bash
+java -cp transformer-ds.jar utp.transformerds.alumno.PruebaAvl
+```
+
+Resultado: once comprobaciones aprobadas.
+
+## 11. Comparación experimental ABB vs. AVL
+
+Ejecutar:
+
+```bash
+java -cp transformer-ds.jar utp.transformerds.alumno.ComparacionArboles
+```
+
+Se insertaron secuencias ascendentes idénticas en ambas estructuras.
+
+| Nodos | Altura ABB | Altura AVL | Reducción de altura |
+|---:|---:|---:|---:|
+| 10 | 10 | 4 | 60% |
+| 100 | 100 | 7 | 93% |
+| 1000 | 1000 | 10 | 99% |
+
+En todos los casos se verificaron los recorridos inorden y las búsquedas.
+
+Los resultados demuestran la ventaja del balanceo del AVL frente a la degeneración del ABB cuando se insertan claves ascendentes.
+
+La reducción porcentual corresponde a la altura del árbol, no al tiempo de ejecución.
+
+## 12. Arquitectura del modelo Transformer
+
+El motor utiliza un Transformer Encoder didáctico con:
+
+- Una capa de codificación.
+- Dos cabezas de atención.
+- Dimensión de representación de 24.
+- Embeddings de tokens y posiciones.
+- Autoatención bidireccional.
+- Conexiones residuales.
+- Normalización.
+- Red feed-forward.
+
+El ajuste supervisado utiliza el optimizador Adam para actualizar los parámetros del encoder y de la cabeza de clasificación.
+
+El encoder base se encuentra en modelo/base.tds.
+
+Para reproducir el preentrenamiento:
+
+```bash
+java -jar transformer-ds.jar preentrenar --corpus data/massive-es/pretrain.txt --base resultados/base.tds --epocas 8 --semilla 2026
+```
+
+## 13. Documentación y evidencias
+
+- [Contratos y casos límite](docs/CONTRATOS.md)
+- [Guía de entrega y sustentación](docs/ENTREGA.md)
+- [TAD formal del ABB](docs/TAD_ABB.md)
+- [TAD formal del AVL](docs/TAD_AVL.md)
+- [Pruebas ABB](docs/evidencias/pruebas-abb.txt)
+- [Pruebas AVL](docs/evidencias/pruebas-avl.txt)
+- [Comparación experimental](docs/evidencias/comparacion-arboles.txt)
+- [Verificación de estructuras](docs/evidencias/verificacion-estructuras.txt)
+- [Verificación del motor](docs/evidencias/verificacion-motor.txt)
+- [Evaluación final](docs/evidencias/evaluacion-final.txt)
+- [Métricas](docs/evidencias/metrics.json)
+- [Historial de validación](docs/evidencias/historial_validacion.csv)
+- [Matriz de confusión](docs/evidencias/confusion_matrix.csv)
+
+## 14. Archivos generados
+
+Los resultados de cada ejecución se almacenan en resultados/.
+
+| Archivo | Descripción |
+|---|---|
+| modelo.tds | Modelo ajustado. |
+| metrics.json | Métricas de evaluación. |
+| historial_validacion.csv | Métricas por época. |
+| confusion_matrix.csv | Matriz de confusión. |
+| predicciones.csv | Predicciones del conjunto de prueba. |
+
+## 15. Integrantes y contribuciones
+
+### Integrantes del equipo
+
+| Apellidos y nombres | Usuario de GitHub |
+|---|---|
+| Cruz Hinojosa, Francisco Jesús | j9dep7-oss |
+| Mamani Huamani, Albert Jesús | jess1252 |
+| Saraza Sucasaire, Gabriel Milandro | Gabriel Milan |
+| Hurtado Alvarez, Joel Antonio | joan1416 |
+
+### Contribuciones individuales
+
+**Albert Jesús Mamani Huamani — jess1252**
+
+- Creación y configuración del repositorio GitHub.
+- Documentación formal del TAD ABB y AVL.
+- Desarrollo de pruebas complementarias del ABB.
+- Desarrollo de pruebas de rotaciones y eliminación del AVL.
+- Comparación experimental de alturas entre ABB y AVL.
+- Corrección de la documentación de complejidad del AVL.
+- Verificación del entrenamiento, evaluación e integración del sistema.
+- Actualización del README y registro de evidencias.
+
+**Francisco Jesús Cruz Hinojosa — j9dep7-oss**
+
+- Contribuciones pendientes de verificar.
+
+**Gabriel Milandro Saraza Sucasaire — Gabriel Milan**
+
+- Contribuciones pendientes de verificar.
+
+**Joel Antonio Hurtado Alvarez — joan1416**
+
+- Contribuciones pendientes de verificar.
+
+Las contribuciones individuales se respaldan mediante el historial de commits del repositorio GitHub.
+## 16. Conclusiones
+
+El proyecto integra estructuras de datos con un sistema de clasificación de solicitudes basado en inteligencia artificial.
+
+Las siete estructuras superaron las verificaciones generales. El modelo alcanzó una exactitud de 91.79% y un macro-F1 de 0.9167 en el conjunto de prueba.
+
+La comparación experimental permitió comprobar que el AVL conserva una altura significativamente menor que el ABB convencional ante inserciones ascendentes, manteniendo el orden y la recuperación de los datos.
+
+## 17. Referencias
+
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [BERT: Pre-training of Deep Bidirectional Transformers](https://arxiv.org/abs/1810.04805)
+- Documentación y licencia del dataset MASSIVE incluida en el proyecto.
