@@ -29,7 +29,7 @@ public final class Main {
 
     public static void main(String[] args) {
         try {
-            ejecutar(args.length == 0 ? new String[]{"demo"} : args);
+            ejecutar(args.length == 0 ? new String[]{"ventana"} : args);
         } catch (IOException | IllegalArgumentException | IllegalStateException | UnsupportedOperationException e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
@@ -63,6 +63,20 @@ public final class Main {
                 }
                 Preentrenamiento.ejecutar(o.ruta("corpus", DATOS + "/pretrain.txt"),
                         o.ruta("base", "resultados/base.tds"), epocas, o.largo("semilla", 2026));
+            }
+            case "ventana" -> {
+                var o = new Opciones(args, "modelo");
+                InterfazSwing.abrir(Ajuste.cargar(o.ruta("modelo", MODELO)));
+            }
+            case "servidor" -> {
+                var o = new Opciones(args, "modelo", "puerto");
+                int puerto = o.entero("puerto", 8080);
+                if (puerto < 1024 || puerto > 65535) {
+                    throw new IllegalArgumentException("El puerto debe estar entre 1024 y 65535.");
+                }
+                ServidorHttp.iniciar(Ajuste.cargar(o.ruta("modelo", MODELO)), puerto);
+                // Bloquear el hilo principal para mantener el servidor vivo
+                try { Thread.currentThread().join(); } catch (InterruptedException ignored) {}
             }
             case "verificar" -> {
                 var o = new Opciones(args, "solo");
@@ -368,6 +382,8 @@ public final class Main {
                         [--salida resultados] [--ds referencia|alumno]
                 predecir --texto "pon una alarma" [--modelo resultados/modelo.tds]
                 consola [--modelo resultados/modelo.tds] [--ds referencia|alumno]
+                ventana [--modelo resultados/modelo.tds]
+                servidor [--modelo resultados/modelo.tds] [--puerto 8080]
                 verificar [--solo repo|cola|pila|abb|avl|arreglo|matriz]
                 verificar-motor
                 preparar-massive --origen es-ES.jsonl [--datos resultados/massive-es]
